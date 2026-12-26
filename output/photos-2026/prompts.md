@@ -210,3 +210,22 @@ A huge smooth white facade photographed perfectly straight-on with a long lens, 
 Formato: 2:1 ultra-wide landscape
 
 Side view at hip height, 85mm lens, white salt flat under a pale almost white sky. Three adults of similar height in simple black clothes, a tall woman in front, a bearded man in the middle, a young man with curly hair behind, walk in step from left to right carrying THE DIAMOND, 1.7 metres, upright above them: its bottom corner rests on the middle man's shoulder pad, his two hands holding the lower bands, and the front woman and the back man each support a lower band with both raised hands. The group fills about 85% of the picture height, horizontally centred, whole bodies and the whole diamond visible, with empty white space left and right. Faces are large, natural, calm and concentrated, in crisp focus; every hand is clearly formed and really touches the band.
+
+
+# Etapa 4: correções de anatomia
+
+Base igual à da etapa 3.
+
+## identity
+
+Formato: portrait 2:3, same as Image 2
+
+Image 2 is an existing photograph. Retouch ONE thing only and keep every other pixel identical (woman, face, pose, clothes, ropes, wall, shadows, THE DIAMOND, framing). THE ERROR: the hand that holds the wrench is her LEFT hand, on the arm farther from the camera, but it is drawn like a second right hand, with its back and knuckles towards us. CORRECT IT: we are on her right side, so we see the THUMB AND PALM SIDE of that left fist: the thumb lies across the handle on top, pointing towards the wrench head, and the four fingertips curl round the handle towards the camera, fingernails visible; the back of the hand faces the wall. Natural wrist continuing the same forearm, same size, same wrench on the same bolt. Her right hand, flat on the band, stays as it is, with its thumb on the upper left side.
+
+Só a região da mão foi composta sobre a foto da etapa 3.
+
+## formats
+
+Formato: 2:1 ultra-wide landscape
+
+Every person is an ordinary real adult photographed on location: head, neck, chest, hips, knees and feet all point the same consistent way, arms start at the shoulders and bend only at the elbow, left hand on the left arm, right hand on the right arm, thumbs on the correct side, five fingers. Nobody's head, neck or torso passes through, wears or merges with THE DIAMOND. Plain everyday black clothes without harness or straps. Documentary realism: slightly different heights, builds and ages, real skin, creased fabric, 50mm lens at chest height, natural sunlight. White salt flat under a pale, almost white sky. THE DIAMOND, 2.4 metres tall, stands upright on its bottom corner on the ground, seen frontally, its opening EMPTY: only sky and horizon are visible through it, nobody inside or behind it. Three people steady it from the two sides, standing completely OUTSIDE its silhouette, each whole body visible from hair to shoes with nothing in front of it. On the left, a man of about forty with a short beard in three-quarter view, near hand flat on the outer edge of the upper left band, other arm relaxed at his side. On the right, a woman with a low bun, mirrored, one hand flat on the outer edge of the upper right band, other arm relaxed. A step further right, separated from her by a clear gap of empty background, a younger curly-haired man stands facing the camera, both arms hanging relaxed at his sides, looking at the others' work with a slight smile. No overlapping bodies. The group is centred, fills about 85% of the picture height, whole ring and all six feet visible, lots of empty white left and right.

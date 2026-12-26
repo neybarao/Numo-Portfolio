@@ -116,7 +116,7 @@ export default function HomePage() {
           <div className="formats__photo">
             <Photo
               name="formats"
-              alt="Three people in black carrying a large coral diamond-shaped frame across a white plain"
+              alt="Two people in black steadying a coral diamond-shaped ring taller than they are on a white salt flat while a third looks on"
               sizes="100vw"
             />
           </div>
