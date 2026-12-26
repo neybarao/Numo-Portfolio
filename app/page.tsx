@@ -19,7 +19,7 @@ export default function HomePage() {
           <Photo
             name="hero-wide"
             tall="hero-tall"
-            alt="Woman in a long black coat striding through a giant coral frame, seen from ground level"
+            alt="Woman in a long black coat striding through a giant coral diamond-shaped frame, seen from ground level"
             sizes="(max-width: 860px) 100vw, max(100vw, 200vh)"
             className="hero__photo"
             priority
@@ -55,7 +55,7 @@ export default function HomePage() {
         <section className="when" id="when" aria-labelledby="when-title">
           <Photo
             name="when"
-            alt="View down a concrete spiral staircase to a bearded man sitting beside a coral frame"
+            alt="View down a concrete spiral staircase to a bearded man sitting beside a coral diamond-shaped frame"
             sizes="(max-width: 860px) 100vw, 46vw"
             className="when__photo"
           />
@@ -116,7 +116,7 @@ export default function HomePage() {
           <div className="formats__photo">
             <Photo
               name="formats"
-              alt="Three people in black carrying a large coral frame on their shoulders across a white plain"
+              alt="Three people in black carrying a large coral diamond-shaped frame across a white plain"
               sizes="100vw"
             />
           </div>
@@ -166,7 +166,7 @@ export default function HomePage() {
         <section className="contact" id="contact" aria-labelledby="contact-title">
           <Photo
             name="talk"
-            alt="Two people seen from above, talking across a coral frame used as a low table"
+            alt="Two people seen from above, talking across a coral diamond-shaped frame used as a low table"
             sizes="100vw"
             className="contact__photo"
           />

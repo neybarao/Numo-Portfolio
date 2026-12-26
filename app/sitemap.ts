@@ -5,5 +5,5 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Update the date when the page content changes.
-  return [{ url: `${site.url}/`, lastModified: "2026-12-25" }];
+  return [{ url: `${site.url}/`, lastModified: "2026-12-26" }];
 }

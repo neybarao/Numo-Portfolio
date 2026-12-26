@@ -34,7 +34,7 @@ export const situations = [
 export const services = [
   {
     image: "web",
-    alt: "Two people seen from below through a glass floor, lowering a coral frame onto the glass",
+    alt: "Two people seen from below through a glass floor, holding a large coral diamond-shaped frame",
     name: "Web design and websites",
     description:
       "For companies whose site no longer explains what they are worth. Numo designs and delivers the site, from concept to launch.",
@@ -42,7 +42,7 @@ export const services = [
   },
   {
     image: "product",
-    alt: "Woman with silver hair looking at the light through a small coral frame between her fingers",
+    alt: "Woman with silver hair holding a small coral diamond-shaped frame up to the window light",
     name: "Product design",
     description:
       "For product ideas that need a shape people can use. Interface and experience design for SaaS, apps and platforms.",
@@ -50,7 +50,7 @@ export const services = [
   },
   {
     image: "strategy",
-    alt: "Aerial view of six people and their long shadows around a coral frame on an empty square",
+    alt: "Aerial view of six people and their long shadows around a coral diamond-shaped frame on an empty square",
     name: "Product strategy and structure",
     description:
       "For teams that have more requests than direction. Numo diagnoses the product, organizes its information architecture and sets the priorities.",
@@ -58,7 +58,7 @@ export const services = [
   },
   {
     image: "prototype",
-    alt: "Man with round glasses cutting cardboard models on a glass table, seen from underneath",
+    alt: "Man with round glasses cutting cardboard diamonds on a glass table, seen from underneath, with one finished in coral",
     name: "Prototyping",
     description:
       "For ideas that should be tested before development starts. You get a navigable prototype to put in front of users, partners or investors.",
@@ -66,7 +66,7 @@ export const services = [
   },
   {
     image: "system",
-    alt: "Man in a black suit leaning into a tunnel of white frames, one of them coral",
+    alt: "Man in a black suit leaning into a tunnel of white diamond-shaped frames, one of them coral",
     name: "Design systems",
     description:
       "For products that grew faster than their rules. Components, patterns and documentation that keep new screens consistent.",
@@ -74,7 +74,7 @@ export const services = [
   },
   {
     image: "identity",
-    alt: "Woman hanging from ropes on a tall white facade while she fixes a coral frame to the wall",
+    alt: "Woman hanging from ropes on a tall white facade while she fixes a coral diamond-shaped frame to the wall",
     name: "Identity and branding",
     description:
       "For products whose brand has fallen behind their ambition. A visual identity with the guidelines to apply it everywhere.",

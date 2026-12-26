@@ -2,6 +2,10 @@
 
 Os originais ficam em `originals/` (fora do Git). Depois de trocar uma foto, rode `node scripts/prepare-images.mjs <nome>`.
 
+As fotos em uso saíram de duas etapas: primeiro a cena (etapa 1, com o objeto ainda como quadrado de pé), depois uma edição que troca o objeto pelo losango do logo (etapa 2, no fim deste arquivo).
+
+# Etapa 1: cenas
+
 ## Instrução comum
 
 Referência de forma anexada: o "o" do logo em coral sobre branco.
@@ -78,4 +82,85 @@ Formato: ultra-wide landscape, as wide as the tool allows (ideally 2:1 or 16:9),
 
 Very low side view, camera at ground level, 200mm compressed perspective on the crest of a white salt flat under a pale, blank, almost white sky: three people in black clothes, a tall woman in front, a short stocky man in the middle, a young man behind, carry THE FRAME (2.5 metres wide) upright on their shoulders, walking in step from left to right, strong strain in bodies, one glances at the lens. Seen from far away and low, with much empty white around them; crisp graphic silhouettes yet visible fabric and faces.
 
-> `identity`: o texto acima é o de uma nova tentativa que ainda não foi gerada (limite do Codex). A foto em uso saiu de uma versão anterior.
+# Etapa 2: losango
+
+Anexos: a forma do logo em losango e a foto da etapa 1.
+
+## Instrução comum
+
+Use the built-in image_gen tool exactly once to produce ONE photograph, then copy the generated file into the current directory with the file name given below. Do not edit anything else, do not create other files.
+
+ATTACHED IMAGES
+Image 1 = SHAPE REFERENCE: the exact outline of THE DIAMOND.
+Image 2 = EXISTING PHOTOGRAPH. Edit it: keep the same person or people, faces, clothes, place, camera angle, lens, light, grain, tonality and composition. Change only the coral object, and the hands, poses, contact points and shadows that must follow from its new shape.
+
+THE CHANGE: the coral object in Image 2 is an upright rounded square, which is wrong. Replace it with THE DIAMOND from Image 1: the ring turned 45 degrees, one rounded corner pointing UP, one DOWN, one LEFT, one RIGHT. Its four thick bands run diagonally. The opening is also a diamond with rounded corners, points up, down, left and right. Uniform band thickness, very rounded corners, equal width and height, exactly the proportions of Image 1. It must never read as an upright square with horizontal and vertical sides.
+It stays one solid matte powder-coated coral orange (#FC6F4F) object with real thickness, weight and contact shadows, and the ONLY coloured thing in the picture. All else is true neutral black and white.
+
+Ultra-realistic editorial photograph, real skin and fabric, correct hands and anatomy. No text, letters, logos, watermarks or 3D-render look.
+
+## hero-wide
+
+Formato: same wide 2:1 landscape format as Image 2, highest resolution
+
+THE DIAMOND is 3 metres tall and balances upright on its rounded bottom corner on the concrete. The woman strides through its diamond opening towards us. Diamond and woman stay inside the RIGHT 45% of the image, fully visible, not cropped; the LEFT 55% stays empty near-black sky with the low strip of ground. The shadow on the ground becomes a diamond shadow.
+
+## hero-tall
+
+Formato: same tall portrait format as Image 2, highest resolution
+
+THE DIAMOND balances upright on its rounded bottom corner on the concrete, and the woman strides through its diamond opening. It is fully visible with its left and right corners inside the frame, in the LOWER 60% of the picture; the UPPER 40% stays empty near-black sky.
+
+## when
+
+Formato: same portrait 2:3 format as Image 2, highest resolution
+
+THE DIAMOND (60 cm) stands on its bottom corner on the step beside the seated man, held steady by his arm and hand resting on its upper band. Seen from high above, it still clearly reads as a diamond.
+
+## web
+
+Formato: same portrait 2:3 format as Image 2, highest resolution
+
+The two people hold THE DIAMOND flat above us, gripping its upper left and upper right diagonal bands. In the picture its corners point to the top, bottom, left and right edges, all inside the image. Both faces look at us through the diamond opening.
+
+## product
+
+Formato: same portrait 2:3 format as Image 2, highest resolution
+
+The woman holds the palm-sized diamond with ONE hand only, by its bottom corner between thumb and index finger, about 15 centimetres in front of her face, clearly separated from her skin. No second hand and no finger near her forehead. Her open eye is visible in profile and nothing covers it; she looks towards the diamond and the soft window light beyond it.
+
+## strategy
+
+Formato: same landscape 3:2 format as Image 2, highest resolution
+
+THE DIAMOND (4 metres) lies flat on the ground; seen from straight above, its corners point to the top, bottom, left and right of the picture. One person steps over a diagonal band into its centre.
+
+## prototype
+
+Formato: same portrait 2:3 format as Image 2, highest resolution
+
+Turn the finished coral piece on the glass into THE DIAMOND, corners pointing to the top, bottom, left and right of the picture. All the white cardboard trial rings become the same diamond shape and orientation.
+
+## system
+
+Formato: same portrait 2:3 format as Image 2, highest resolution
+
+Every ring of the tunnel, white ones and the single coral one, becomes THE DIAMOND standing on its bottom corner, perfectly aligned one behind another, held in a slim concrete groove. Keep only a very slight camera tilt, so that they clearly read as diamonds. The man leans into the opening at the far end.
+
+## identity
+
+Formato: same portrait 2:3 format as Image 2, highest resolution
+
+THE DIAMOND (1.5 metres) is mounted flat on the white facade. It is seen almost square-on with regular, undistorted, symmetrical proportions, one corner up, one down, one left, one right, all four inside the image. The woman tightens a bolt on its nearest band with a wrench.
+
+## talk
+
+Formato: same landscape 3:2 format as Image 2, highest resolution
+
+THE DIAMOND lies flat as a low coffee table between the two people; from straight above, its corners point to the top, bottom, left and right of the picture, and the left and right corners point at the two people. The two cups stand on its bands.
+
+## formats
+
+Formato: same wide 2:1 landscape format as Image 2, highest resolution
+
+The three people carry THE DIAMOND upright, resting on the bottom corner and the two lower diagonal bands: the middle person takes the bottom corner on the shoulders, the front and back persons push up the lower bands with raised arms. One corner points straight up into the empty sky.

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Woman in a long black coat striding through a giant coral frame",
+        alt: "Woman in a long black coat striding through a giant coral diamond-shaped frame",
       },
     ],
   },
