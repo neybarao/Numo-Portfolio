@@ -43,14 +43,15 @@ await Promise.all(files.map(async (file) => {
   if (only.length && !only.includes(name)) return;
   const master = `${MASTERS}/${file}`;
   const source = await access(master).then(() => master, () => `${SRC}/${file}`);
-  const { data, info } = await sharp(source)
-    .resize(LONG_EDGE, LONG_EDGE, { fit: "inside", withoutEnlargement: true })
+  const sized = sharp(source).resize(LONG_EDGE, LONG_EDGE, { fit: "inside", withoutEnlargement: true });
+  if (source === master) sized.sharpen({ sigma: 1.1, m1: 0.4, m2: 1.6 });
+  const { data, info } = await sized
     .removeAlpha().raw().toBuffer({ resolveWithObject: true });
   grade(data, info.channels);
   const image = sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } });
   const widths = WIDTHS.filter((w) => w < info.width).concat(info.width);
   await Promise.all(widths.map((w) =>
-    image.clone().resize(w).webp({ quality: w > 2048 ? 78 : 84, effort: 6, smartSubsample: true }).toFile(`${OUT}/${name}-${w}.webp`)));
+    image.clone().resize(w).webp({ quality: 84, effort: 6, smartSubsample: true }).toFile(`${OUT}/${name}-${w}.webp`)));
   // Tiny inline version, shown blurred until the photo arrives.
   const tiny = await image.clone().resize(20).webp({ lossless: true, effort: 6 }).toBuffer();
   manifest[name] = { width: info.width, height: info.height, widths, blur: `data:image/webp;base64,${tiny.toString("base64")}` };
