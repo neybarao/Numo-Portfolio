@@ -1,563 +1,207 @@
 import { Animations } from "./animations";
-import { LoadingScreen } from "./loading-screen";
 import { ConsentBanner } from "./consent-banner";
+import { formats, navLinks, questions, services, site, situations } from "./content";
 import { Header } from "./header";
-
-const services = [
-  {
-    number: "01",
-    name: "Web design and websites",
-    description:
-      "When your site doesn’t communicate value. We design and deliver digital experiences, from concept to live site.",
-    tags: ["Institutional sites", "Landing pages", "One-pages"],
-  },
-  {
-    number: "02",
-    name: "Product design",
-    description:
-      "When you have a product idea and need to give it shape. We design the interface and experience for SaaS, apps and platforms.",
-    tags: ["SaaS", "Apps", "Platforms"],
-  },
-  {
-    number: "03",
-    name: "Strategy and structure",
-    description:
-      "When there’s no clarity on what to do. We structure the product, organize information architecture and define priorities.",
-    tags: ["New products", "Redesign", "Diagnosis"],
-  },
-  {
-    number: "04",
-    name: "Prototyping",
-    description:
-      "When you need to see and test before investing in development. Navigable prototypes that validate the idea with real users.",
-    tags: ["Proof of concept", "Validation", "Pitch"],
-  },
-  {
-    number: "05",
-    name: "Design system",
-    description:
-      "When the product grows without consistency. We structure systems that standardize decisions and prepare the product to scale.",
-    tags: ["SaaS", "Platforms", "Apps"],
-  },
-  {
-    number: "06",
-    name: "Identity and branding",
-    description:
-      "When the product needs an identity that matches its ambition. Brand as a system that sustains growth.",
-    tags: ["Identity", "Guidelines", "Application"],
-  },
-];
-
-const methods = [
-  {
-    title: "Fixed scope",
-    tagline: "When the scope is clear from the start.",
-    intro:
-      "There’s a defined problem, a clear deliverable and a timeline that makes sense. We agree on what will be done, by when and for how much.",
-    bullets: [
-      "Detailed proposal with scope, timeline and investment",
-      "Defined milestones and checkpoints",
-      "Final delivery with everything documented",
-    ],
-    fit: "Best for: specific projects like a website, a product redesign or a design system with a clear brief.",
-  },
-  {
-    title: "Open scope",
-    tagline: "A clear need, but not all the answers.",
-    intro:
-      "You know you need design help, but the scope might shift as you learn more. We work in cycles, adjusting priorities as we go.",
-    bullets: [
-      "Weekly or biweekly cycles with clear outputs",
-      "Flexibility to reprioritize between cycles",
-      "Ongoing collaboration with regular check-ins",
-    ],
-    fit: "Best for: evolving products, early-stage startups, or when the roadmap is still forming.",
-  },
-  {
-    title: "Team extension",
-    tagline: "A design team at your disposal.",
-    intro:
-      "Your team needs more design capacity without the overhead of hiring. We embed into your workflow and operate as part of your squad.",
-    bullets: [
-      "Dedicated designer(s) integrated into your team",
-      "Follows your processes, tools and rituals",
-      "Scales up or down as needed",
-    ],
-    fit: "Best for: companies with ongoing design needs that want quality without the hiring cycle.",
-  },
-];
-
-const marqueeKeywords = [
-  "Product design",
-  "Prototyping",
-  "Web design",
-  "Design system",
-  "Strategy",
-  "Interface",
-  "Identity",
-];
+import { NumoLogo } from "./numo-logo";
+import { Photo } from "./photo";
+import { ServicePhotos } from "./service-photos";
 
 export default function HomePage() {
   return (
     <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Header />
 
-      {/* ── 1. Hero ─────────────────────────────────────────── */}
-      <section className="hero" aria-label="Hero">
-        <img
-          src="/hero-bg.png"
-          alt=""
-          className="hero__img"
-          aria-hidden="true"
-        />
-        <div className="hero__overlay" />
-        <div className="hero__content">
-          <h1 className="t-display reveal">
-            Product design that gives shape to your idea
-          </h1>
-        </div>
-        <div className="hero__bottom">
-          <div className="hero__actions">
-            <a href="#contact" className="btn btn--primary">
+      <main id="main">
+        <section className="hero" aria-labelledby="hero-title">
+          <Photo
+            name="hero-wide"
+            tall="hero-tall"
+            alt="Woman in a long black coat striding through a giant coral frame, seen from ground level"
+            sizes="(max-width: 860px) 100vw, max(100vw, 200vh)"
+            className="hero__photo"
+            priority
+          />
+          <div className="hero__text">
+            <h1 id="hero-title">Product design that gives shape to your idea</h1>
+            <p>
+              Numo designs websites, apps and SaaS products, from the first conversation to a
+              prototype your team can build from.
+            </p>
+            <a href="#contact" className="btn btn--accent">
               Start a project
             </a>
-            <a href="#how-we-work" className="btn btn--outline">
-              See how we work
-            </a>
           </div>
-          <div className="hero__services" aria-hidden="true">
-            <span className="hero__services-num">01/</span>
-            <span>Product Design</span>
-            <span>Prototyping</span>
-            <span>Strategy</span>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── 2. Statement ────────────────────────────────────── */}
-      <section className="statement" aria-label="Statement">
-        <div className="statement__inner">
-          <div className="statement__left">
-            <h2 className="t-headline reveal">
-              Strategic vision, sharp execution and total focus on the
-              experience.
+        <section className="intro wrap" aria-labelledby="intro-title">
+          <h2 id="intro-title" className="statement">
+            Numo is an independent product design studio. It works with companies that need to create, evolve or unblock a digital product.
+          </h2>
+          <div className="intro__text">
+            <p>
+              Every project starts with the business problem, before any screen is drawn. It ends
+              with design your team can carry forward on its own.
+            </p>
+            <p>
+              The designer behind Numo has more than 17 years of experience in interface design and
+              is an <abbr title="Nielsen Norman Group">NN/g</abbr> Certified UX Professional.
+            </p>
+          </div>
+        </section>
+
+        <section className="when" id="when" aria-labelledby="when-title">
+          <Photo
+            name="when"
+            alt="View down a concrete spiral staircase to a bearded man sitting beside a coral frame"
+            sizes="(max-width: 860px) 100vw, 46vw"
+            className="when__photo"
+          />
+          <div className="when__text">
+            <h2 id="when-title" className="title">
+              When to bring Numo in
             </h2>
+            <ul className="when__list">
+              {situations.map((s) => (
+                <li key={s.title}>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="statement__right reveal">
+        </section>
+
+        <section className="services wrap" id="services" aria-labelledby="services-title">
+          <div className="services__head">
+            <h2 id="services-title" className="title">
+              What Numo designs
+            </h2>
             <p>
-              We work with companies that want to create, evolve or unblock a
-              digital product. From the first idea to the prototype that gives
-              confidence to invest.
-            </p>
-            <p>
-              We don&apos;t promise shortcuts. We understand the business
-              problem before designing any screen, and we deliver design your
-              team can carry forward independently.
+              Six services that cover a digital product from idea to prototype. Hire the one you are
+              missing or combine them.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* ── 3. Marquee ──────────────────────────────────────── */}
-      <div className="marquee-wrap">
-      <div className="marquee" aria-label="Keywords">
-        <div className="marquee__track">
-          {[...marqueeKeywords, ...marqueeKeywords].map((kw, i) => (
-            <span key={i}>
-              <span className="marquee__word">{kw}</span>
-              <span className="marquee__sep" aria-hidden="true">
-                *
-              </span>
-            </span>
-          ))}
-        </div>
-      </div>
-      </div>
-
-      {/* ── 4. Portfolio Cards ──────────────────────────────── */}
-      <section className="portfolio" aria-label="Portfolio">
-        <div className="portfolio__grid">
-          <div className="portfolio__card reveal" style={{ backgroundColor: "#1a1a1a" }}>
-            <span className="portfolio__tag">Interface</span>
-          </div>
-          <div className="portfolio__card reveal" style={{ backgroundColor: "#151515" }}>
-            <span className="portfolio__tag">Product</span>
-          </div>
-          <div className="portfolio__card reveal" style={{ backgroundColor: "#111111" }}>
-            <span className="portfolio__tag">Identity</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. Why choose us ────────────────────────────────── */}
-      <section className="why" id="why" aria-label="Why choose us">
-        <div className="section__inner">
-          <span className="label reveal">Why choose us</span>
-          <h2 className="t-headline reveal">When Numo makes sense.</h2>
-          <p className="lead reveal">
-            Create, evolve or unblock a digital product. When that becomes a
-            problem, Numo makes sense. Simple as that.
-          </p>
-
-          <div className="why__cards">
-            {/* Time */}
-            <div className="why__card reveal stagger-1">
-              <div className="why__icon" aria-hidden="true">
-                <svg
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <circle
-                    cx="20"
-                    cy="20"
-                    r="16"
-                    stroke="currentColor"
-                    strokeWidth="2"
+          <div className="services__body">
+            <ServicePhotos images={services.map((s) => s.image)}>
+              {services.map((s) => (
+                <Photo key={s.image} name={s.image} alt="" sizes="42vw" />
+              ))}
+            </ServicePhotos>
+            <ol className="services__list">
+              {services.map((s) => (
+                <li key={s.name} className="service" data-service={s.image}>
+                  <Photo
+                    name={s.image}
+                    alt={s.alt}
+                    sizes="(max-width: 860px) 100vw, 1px"
+                    className="service__photo"
                   />
-                  <path
-                    d="M20 12v8l5 5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <h3>Time</h3>
-              <p>
-                Your team is great, but short on time. It makes sense when
-                there&apos;s no room in the schedule to evolve the product with
-                consistency.
-              </p>
-            </div>
-
-            {/* Cost */}
-            <div className="why__card reveal stagger-2">
-              <div className="why__icon" aria-hidden="true">
-                <svg
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <circle
-                    cx="20"
-                    cy="20"
-                    r="16"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                  <circle
-                    cx="20"
-                    cy="20"
-                    r="6"
-                    fill="currentColor"
-                    opacity="0.2"
-                  />
-                  <circle cx="20" cy="20" r="2" fill="currentColor" />
-                </svg>
-              </div>
-              <h3>Cost</h3>
-              <p>
-                Lacking agility and precision? It makes sense when what costs
-                the most is delay, rework and decisions without clarity.
-              </p>
-            </div>
-
-            {/* Delivery */}
-            <div className="why__card reveal stagger-3">
-              <div className="why__icon" aria-hidden="true">
-                <svg
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect
-                    x="8"
-                    y="8"
-                    width="24"
-                    height="24"
-                    rx="4"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M14 20l4 4 8-8"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <h3>Delivery</h3>
-              <p>
-                Feel like deliveries could be better? It makes sense when you
-                need well-thought-out design, from brief to final interface.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 6. Services ─────────────────────────────────────── */}
-      <section className="services" id="services" aria-label="Services">
-        <div className="section__inner">
-          <span className="label reveal">Services — what we do</span>
-          <h2 className="t-headline reveal">What we do.</h2>
-          <p className="lead reveal">
-            Six design fronts that cover the lifecycle of a digital product,
-            from idea to prototype. Hire the front you&apos;re missing or the
-            complete package.
-          </p>
-
-          <div className="services__list">
-            {services.map((svc, i) => (
-              <div className={`service-row reveal stagger-${i + 1}`} key={svc.number}>
-                <span className="service-row__number">{svc.number}</span>
-                <div className="service-row__left">
-                  <h3 className="service-row__name">{svc.name}</h3>
-                  <div className="service-row__tags">
-                    {svc.tags.map((tag) => (
-                      <span className="tag" key={tag}>
-                        {tag}
-                      </span>
+                  <h3>{s.name}</h3>
+                  <p>{s.description}</p>
+                  <ul className="service__tags">
+                    {s.tags.map((t) => (
+                      <li key={t}>{t}</li>
                     ))}
-                  </div>
-                </div>
-                <p className="service-row__desc">{svc.description}</p>
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="formats" id="formats" aria-labelledby="formats-title">
+          <div className="formats__photo">
+            <Photo
+              name="formats"
+              alt="Three people in black carrying a large coral frame on their shoulders across a white plain"
+              sizes="100vw"
+            />
+          </div>
+          <div className="wrap">
+            <h2 id="formats-title" className="title">
+              Three ways to work together
+            </h2>
+            <table className="table">
+              <thead>
+                <tr>
+                  <th scope="col">Format</th>
+                  <th scope="col">Choose it when</th>
+                  <th scope="col">How it runs</th>
+                  <th scope="col">What you get</th>
+                  <th scope="col">Good fit</th>
+                </tr>
+              </thead>
+              <tbody>
+                {formats.map((f) => (
+                  <tr key={f.name}>
+                    <th scope="row">{f.name}</th>
+                    <td data-label="Choose it when">{f.when}</td>
+                    <td data-label="How it runs">{f.how}</td>
+                    <td data-label="What you get">{f.get}</td>
+                    <td data-label="Good fit">{f.fit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="questions wrap" id="questions" aria-labelledby="questions-title">
+          <h2 id="questions-title" className="title">
+            Questions before you start
+          </h2>
+          <div className="questions__list">
+            {questions.map((item) => (
+              <div key={item.q}>
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
               </div>
             ))}
           </div>
+        </section>
 
-          <div className="services__cta reveal">
-            <a href="#contact" className="btn btn--dark">
-              I want to talk about my project
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 7. Break ────────────────────────────────────────── */}
-      <div className="break-section" aria-label="Quote">
-        <div className="break-section__bg" />
-        <blockquote className="break-section__quote reveal">
-          <p>
-            &ldquo;Good design is not how it looks. It&apos;s how it works when
-            someone needs to decide.&rdquo;
-          </p>
-        </blockquote>
-      </div>
-
-      {/* ── 8. How we work ──────────────────────────────────── */}
-      <section id="how-we-work" aria-label="How we work">
-        <div className="section__inner">
-          <span className="label reveal">
-            How we work — three formats
-          </span>
-          <h2 className="t-headline reveal">
-            Clear method, adapted to your context.
-          </h2>
-          <p className="lead reveal">
-            Less formula. More situational awareness. There&apos;s no single way
-            to work. There&apos;s the right way for your business context.
-          </p>
-
-          <div className="methods__grid">
-            {methods.map((m, i) => (
-              <div className={`method-card reveal stagger-${i + 1}`} key={m.title}>
-                <h3 className="method-card__title">{m.title}</h3>
-                <p className="method-card__tagline">{m.tagline}</p>
-                <p className="method-card__intro">{m.intro}</p>
-                <ul className="method-card__bullets">
-                  {m.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                <p className="method-card__fit">{m.fit}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 9. Case study ───────────────────────────────────── */}
-      <section
-        className="case-study"
-        id="experience"
-        aria-label="Experience"
-      >
-        <div className="section__inner">
-          <span className="label reveal">
-            Experience — a project, told up close
-          </span>
-          <h2 className="t-headline reveal">
-            We don&apos;t have volume. We have depth.
-          </h2>
-          <p className="lead reveal">
-            Each project receives full attention. This is the kind of work we
-            deliver.
-          </p>
-
-          <div className="case-study__grid">
-            <div className="case-study__image reveal">
-              <div
-                className="case-study__placeholder"
-                style={{ backgroundColor: "#141414" }}
-              />
-            </div>
-            <div className="case-study__details reveal">
-              <h3 className="case-study__client">
-                Norvex Logistics — B2B Platform
-              </h3>
-
-              <div className="case-study__field">
-                <h4>Challenge</h4>
-                <p>
-                  Norvex needed to replace an outdated internal tool used by
-                  logistics operators with a modern, scalable B2B platform that
-                  could handle complex workflows.
-                </p>
-              </div>
-
-              <div className="case-study__field">
-                <h4>What we did</h4>
-                <p>
-                  We mapped the entire operation, restructured information
-                  architecture, designed the full interface and delivered a
-                  navigable prototype that guided the engineering team through
-                  development.
-                </p>
-              </div>
-
-              <div className="case-study__field">
-                <h4>Result</h4>
-                <p>
-                  A clear, usable platform that reduced operator training time
-                  by 60% and gave the leadership team confidence to invest in
-                  the next phase.
-                </p>
-              </div>
-
-              <blockquote className="case-study__quote">
-                <p>
-                  &ldquo;Numo didn&apos;t just design screens. They understood
-                  our operation and turned complexity into clarity.&rdquo;
-                </p>
-                <cite>Pedro Almeida, COO at Norvex</cite>
-              </blockquote>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 10. CTA Section ──────────────────────────────────── */}
-      <section
-        className="cta-section"
-        id="contact"
-        aria-label="Contact"
-      >
-        <div className="section__inner">
-          <span className="label reveal">
-            Let&apos;s talk — no commitment
-          </span>
-          <h2 className="t-headline reveal">Ready for the first step?</h2>
-          <p className="lead reveal">
-            You don&apos;t need to have everything figured out. Tell us
-            what&apos;s stuck and we&apos;ll unstick it together.
-          </p>
-
-          <div className="cta-section__pillars reveal">
-            <div className="cta-section__pillar">
-              <h3>Response within 24h</h3>
-              <p>
-                We reply fast. You&apos;ll hear from us within one business day
-                with clear next steps.
-              </p>
-            </div>
-            <div className="cta-section__pillar">
-              <h3>Clear next steps</h3>
-              <p>
-                After our first conversation, you&apos;ll know exactly what the
-                process looks like and what to expect.
-              </p>
-            </div>
-            <div className="cta-section__pillar">
-              <h3>No commitment on the call</h3>
-              <p>
-                The first conversation is free and without obligation. We&apos;re
-                here to listen and understand your challenge.
-              </p>
-            </div>
-          </div>
-
-          <div className="cta-section__links reveal">
-            <a
-              href="mailto:hello@designwithnumo.com"
-              className="cta-section__link"
-            >
-              hello@designwithnumo.com
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 12. Footer ──────────────────────────────────────── */}
-      <footer className="footer" aria-label="Footer">
-        <div className="footer__inner">
-          <div className="footer__top">
-            <p className="footer__tagline">
-              Design that gives shape to your idea.
+        <section className="contact" id="contact" aria-labelledby="contact-title">
+          <Photo
+            name="talk"
+            alt="Two people seen from above, talking across a coral frame used as a low table"
+            sizes="100vw"
+            className="contact__photo"
+          />
+          <div className="contact__text">
+            <h2 id="contact-title">Tell us what is stuck</h2>
+            <p>
+              You don&rsquo;t need to have everything figured out. You will hear back within one
+              business day, and the first conversation is free, with no commitment.
             </p>
+            <a href={`mailto:${site.email}`} className="btn btn--accent">
+              {site.email}
+            </a>
           </div>
+        </section>
+      </main>
 
-          <div className="footer__columns">
-            <div className="footer__col">
-              <h4>Studio</h4>
-              <nav className="footer__nav">
-                <a href="#services">Services</a>
-                <a href="#why">Why Numo</a>
-                <a href="#how-we-work">How we work</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
-              </nav>
-            </div>
-
-            <div className="footer__col">
-              <h4>Contact</h4>
-              <a href="mailto:hello@designwithnumo.com">
-                hello@designwithnumo.com
+      <footer className="footer">
+        <NumoLogo className="footer__logo" accentO />
+        <div className="footer__row">
+          <nav aria-label="Footer">
+            {navLinks.map((l) => (
+              <a key={l.id} href={`#${l.id}`}>
+                {l.label}
               </a>
-              <a
-                href="https://designwithnumo.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                designwithnumo.com
-              </a>
-            </div>
-
-            <div className="footer__col">
-              <h4>Location</h4>
-              <p>Remote — serves everywhere</p>
-            </div>
+            ))}
+          </nav>
+          <div className="footer__social">
+            <a href="https://www.linkedin.com/company/designwithnumo/">LinkedIn</a>
+            <a href="https://instagram.com/designwithnumo">Instagram</a>
           </div>
-
-          <div className="footer__bar">
-            <p>&copy; Numo — 2026</p>
-          </div>
+          <p>&copy; 2026 Numo. Remote, from Campo Grande, Brazil.</p>
         </div>
       </footer>
 
-      {/* ── Client components ───────────────────────────────── */}
       <Animations />
-      <LoadingScreen />
       <ConsentBanner />
     </>
   );

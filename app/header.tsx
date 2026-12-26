@@ -1,80 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { navLinks } from "./content";
 import { MobileNav } from "./mobile-nav";
 import { NumoLogo } from "./numo-logo";
 
-const navLinks = [
-  { id: "services", label: "Services" },
-  { id: "why", label: "Why Numo" },
-  { id: "how-we-work", label: "How we work" },
-  { id: "experience", label: "Experience" },
-];
-
-function scrollTo(id: string) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
-  }
-}
-
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const burger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const hero = document.querySelector<HTMLElement>(".hero");
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const pastHero = y > (hero?.offsetHeight ?? window.innerHeight) - 80;
+      setSolid(pastHero);
+      if (Math.abs(y - last) > 4) {
+        setHidden(pastHero && y > last);
+        last = y;
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    burger.current?.focus({ preventScroll: true });
+  };
 
   return (
-    <header className="header">
-      <div className="header__inner">
-        <a
-          href="#"
-          className="header__logo"
-          aria-label="Numo — back to top"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        >
+    <>
+      <header className="header" data-solid={solid || undefined} data-hidden={hidden || undefined}>
+        <a href="#main" className="header__logo" aria-label="Numo, back to top">
           <NumoLogo />
         </a>
-
-        <nav className="header__nav">
+        <nav className="header__nav" aria-label="Main">
           {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className="header__link"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo(link.id);
-              }}
-            >
+            <a key={link.id} href={`#${link.id}`}>
               {link.label}
             </a>
           ))}
         </nav>
-
-        <a
-          href="#contact"
-          className="header__cta"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollTo("contact");
-          }}
-        >
-          Get in touch
+        <a href="#contact" className="header__cta">
+          Start a project
         </a>
-
         <button
+          ref={burger}
+          type="button"
           className="header__burger"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((v) => !v)}
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          onClick={() => setMenuOpen(true)}
         >
-          <span />
           <span />
           <span />
         </button>
-      </div>
-
-      <MobileNav isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
-    </header>
+      </header>
+      <MobileNav isOpen={menuOpen} onClose={closeMenu} />
+    </>
   );
 }

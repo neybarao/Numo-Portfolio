@@ -1,0 +1,96 @@
+{
+  "formats": {
+    "width": 1774,
+    "height": 887,
+    "widths": [
+      640,
+      1024,
+      1536,
+      1774
+    ]
+  },
+  "hero-tall": {
+    "width": 941,
+    "height": 1672,
+    "widths": [
+      640,
+      941
+    ]
+  },
+  "hero-wide": {
+    "width": 1774,
+    "height": 887,
+    "widths": [
+      640,
+      1024,
+      1536,
+      1774
+    ]
+  },
+  "identity": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      1024
+    ]
+  },
+  "product": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      1024
+    ]
+  },
+  "prototype": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      1024
+    ]
+  },
+  "strategy": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      640,
+      1024,
+      1536
+    ]
+  },
+  "system": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      1024
+    ]
+  },
+  "talk": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      640,
+      1024,
+      1536
+    ]
+  },
+  "web": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      1024
+    ]
+  },
+  "when": {
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      640,
+      1024
+    ]
+  }
+}

@@ -6,32 +6,37 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Scroll motion for the large photos. Content never depends on it to be visible. */
 export function Animations() {
   useEffect(() => {
-    const reveals = document.querySelectorAll(".reveal");
-
-    reveals.forEach((el) => {
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top 92%",
-        once: true,
-        onEnter: () => el.classList.add("is-visible"),
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.to(".hero__photo img", {
+        scale: 1.08,
+        ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
       });
+      gsap.fromTo(
+        ".formats__photo img",
+        { scale: 1.12 },
+        {
+          scale: 1,
+          ease: "none",
+          scrollTrigger: { trigger: ".formats__photo", start: "top bottom", end: "bottom top", scrub: true },
+        },
+      );
+      gsap.fromTo(
+        ".when__photo img",
+        { scale: 1.14, rotate: -3 },
+        {
+          scale: 1.02,
+          rotate: 0,
+          ease: "none",
+          scrollTrigger: { trigger: ".when", start: "top bottom", end: "bottom top", scrub: true },
+        },
+      );
     });
-
-    const marquee = document.querySelector(".marquee__track");
-    if (marquee) {
-      marquee.addEventListener("mouseenter", () => {
-        (marquee as HTMLElement).style.animationPlayState = "paused";
-      });
-      marquee.addEventListener("mouseleave", () => {
-        (marquee as HTMLElement).style.animationPlayState = "running";
-      });
-    }
-
-    return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
-    };
+    return () => mm.revert();
   }, []);
 
   return null;

@@ -9,3 +9,4 @@ dist/
 .env
 next-env.d.ts
 *.tsbuildinfo
+output/photos-2026/originals/

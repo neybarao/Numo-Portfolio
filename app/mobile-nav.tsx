@@ -1,55 +1,39 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { navLinks } from "./content";
+
 interface MobileNavProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const navLinks = [
-  { id: "services", label: "Services" },
-  { id: "why", label: "Why Numo" },
-  { id: "how-we-work", label: "How we work" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Get in touch" },
-];
-
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
-  const handleClick = (sectionId: string) => {
-    onClose();
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  // The native dialog handles focus, Escape and blocking the page behind it.
+  useEffect(() => {
+    if (isOpen) dialog.current?.showModal();
+    else dialog.current?.close();
+  }, [isOpen]);
 
   return (
-    <nav className={`mobile-nav${isOpen ? " mobile-nav--open" : ""}`}>
-      <button
-        className="mobile-nav__close"
-        aria-label="Close menu"
-        onClick={onClose}
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M18 6L6 18M6 6l12 12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
+    <dialog ref={dialog} id="mobile-nav" className="mobile-nav" aria-label="Menu" onClose={onClose}>
+      <button type="button" className="mobile-nav__close" aria-label="Close menu" onClick={onClose}>
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M22 6 6 22M6 6l16 16" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </button>
-      {navLinks.map((link) => (
-        <a
-          key={link.id}
-          href={`#${link.id}`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleClick(link.id);
-          }}
-        >
-          {link.label}
+      <nav aria-label="Mobile">
+        {navLinks.map((link) => (
+          <a key={link.id} href={`#${link.id}`} onClick={onClose}>
+            {link.label}
+          </a>
+        ))}
+        <a href="#contact" onClick={onClose}>
+          Start a project
         </a>
-      ))}
-    </nav>
+      </nav>
+    </dialog>
   );
 }

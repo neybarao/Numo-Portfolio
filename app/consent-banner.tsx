@@ -9,9 +9,11 @@ function loadGoogleAnalytics() {
   document.head.appendChild(script);
 
   window.dataLayer = window.dataLayer || [];
-  function gtag(...args: unknown[]) {
-    window.dataLayer.push(args);
-  }
+  // gtag.js only reads real `arguments` objects from the queue, plain arrays are ignored.
+  const gtag: (...args: unknown[]) => void = function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
+  };
   gtag("js", new Date());
   gtag("config", "G-PLLWTP0092");
 }
@@ -48,15 +50,15 @@ export function ConsentBanner() {
   if (!visible) return null;
 
   return (
-    <div className="consent">
+    <div className="consent" role="region" aria-label="Cookie consent">
       <p className="consent__text">
-        We use cookies to improve your experience.
+        Can we use Google Analytics cookies to see how this site is used?
       </p>
       <div className="consent__actions">
-        <button className="consent__btn consent__btn--accept" onClick={handleAccept}>
+        <button type="button" className="consent__btn consent__btn--accept" onClick={handleAccept}>
           Accept
         </button>
-        <button className="consent__btn consent__btn--decline" onClick={handleDecline}>
+        <button type="button" className="consent__btn consent__btn--decline" onClick={handleDecline}>
           Decline
         </button>
       </div>
