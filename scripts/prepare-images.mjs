@@ -1,12 +1,15 @@
 // Turns the original photos into web files.
 // Everything becomes neutral black and white, except the coral frame, which is
-// matched to the brand accent. Usage: node scripts/prepare-images.mjs [name...]
+// matched to the brand accent. Uses the enlarged master in masters-4k/ when there is one
+// (see scripts/upscale.swift). Usage: node scripts/prepare-images.mjs [name...]
 import sharp from "sharp";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 
 const SRC = "output/photos-2026/originals";
+const MASTERS = "output/photos-2026/masters-4k";
 const OUT = "public/images";
-const WIDTHS = [640, 1024, 1536, 2048];
+const WIDTHS = [640, 1024, 1536, 2048, 2560];
+const LONG_EDGE = 3840;
 
 // Shifts the generated orange towards #FC6F4F without flattening its light and shade.
 function grade(data, channels) {
@@ -38,15 +41,19 @@ const manifest = JSON.parse(await readFile(MANIFEST, "utf8").catch(() => "{}"));
 await Promise.all(files.map(async (file) => {
   const name = file.replace(".png", "");
   if (only.length && !only.includes(name)) return;
-  const { data, info } = await sharp(`${SRC}/${file}`).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const master = `${MASTERS}/${file}`;
+  const source = await access(master).then(() => master, () => `${SRC}/${file}`);
+  const { data, info } = await sharp(source)
+    .resize(LONG_EDGE, LONG_EDGE, { fit: "inside", withoutEnlargement: true })
+    .removeAlpha().raw().toBuffer({ resolveWithObject: true });
   grade(data, info.channels);
   const image = sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } });
   const widths = WIDTHS.filter((w) => w < info.width).concat(info.width);
-  await Promise.all(widths.flatMap((w) => [
-    image.clone().resize(w).avif({ quality: 58 }).toFile(`${OUT}/${name}-${w}.avif`),
-    image.clone().resize(w).webp({ quality: 78 }).toFile(`${OUT}/${name}-${w}.webp`),
-  ]));
-  manifest[name] = { width: info.width, height: info.height, widths };
+  await Promise.all(widths.map((w) =>
+    image.clone().resize(w).webp({ quality: w > 2048 ? 78 : 84, effort: 6, smartSubsample: true }).toFile(`${OUT}/${name}-${w}.webp`)));
+  // Tiny inline version, shown blurred until the photo arrives.
+  const tiny = await image.clone().resize(20).webp({ lossless: true, effort: 6 }).toBuffer();
+  manifest[name] = { width: info.width, height: info.height, widths, blur: `data:image/webp;base64,${tiny.toString("base64")}` };
   console.log(name, `${info.width}x${info.height}`, widths.join(","));
 }));
 

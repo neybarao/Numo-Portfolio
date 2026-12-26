@@ -10,3 +10,4 @@ dist/
 next-env.d.ts
 *.tsbuildinfo
 output/photos-2026/originals/
+output/photos-2026/masters-4k/

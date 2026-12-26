@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Host_Grotesk } from "next/font/google";
 import { questions, services, site } from "./content";
+import { photoRevealScript } from "./photo";
 import "./globals.css";
 
 const hostGrotesk = Host_Grotesk({
@@ -99,7 +100,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={hostGrotesk.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={hostGrotesk.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: photoRevealScript }} />
+      </head>
       <body>
         {children}
         <script

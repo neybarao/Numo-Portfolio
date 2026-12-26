@@ -44,6 +44,22 @@ img {
   height: auto;
 }
 
+/* Each photo starts as a tiny blurred copy of itself and sharpens once decoded. */
+img[data-photo] {
+  background: var(--blur) 50% 50% / cover no-repeat;
+  transition: filter 900ms var(--ease);
+}
+
+.js img[data-photo]:not([data-loaded]) {
+  filter: blur(28px);
+}
+
+@media (max-width: 860px) {
+  img[data-photo] {
+    background-image: var(--blur-tall, var(--blur));
+  }
+}
+
 picture {
   display: block;
 }
@@ -274,6 +290,7 @@ section[id] {
 .hero__photo img {
   object-fit: cover;
   object-position: 100% 50%;
+  background-position: 100% 50%;
   transform-origin: 80% 85%;
 }
 
@@ -847,6 +864,7 @@ section[id] {
     height: auto;
     aspect-ratio: 941 / 1090;
     object-position: 50% 100%;
+    background-position: 50% 100%;
     mask-image: linear-gradient(transparent, #000 8%);
   }
 

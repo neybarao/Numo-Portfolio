@@ -19,8 +19,8 @@ export default function HomePage() {
           <Photo
             name="hero-wide"
             tall="hero-tall"
-            alt="Woman in a long black coat striding through a giant coral diamond-shaped frame, seen from ground level"
-            sizes="(max-width: 860px) 100vw, max(100vw, 200vh)"
+            alt="Woman in a long black coat striding through a giant coral diamond-shaped frame"
+            sizes="(max-width: 860px) 100vw, max(100vw, min(200vh, 126vw))"
             className="hero__photo"
             priority
           />

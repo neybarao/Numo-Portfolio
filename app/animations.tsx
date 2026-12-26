@@ -17,15 +17,6 @@ export function Animations() {
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
       });
       gsap.fromTo(
-        ".formats__photo img",
-        { scale: 1.12 },
-        {
-          scale: 1,
-          ease: "none",
-          scrollTrigger: { trigger: ".formats__photo", start: "top bottom", end: "bottom top", scrub: true },
-        },
-      );
-      gsap.fromTo(
         ".when__photo img",
         { scale: 1.14, rotate: -3 },
         {

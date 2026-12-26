@@ -58,7 +58,7 @@ export const services = [
   },
   {
     image: "prototype",
-    alt: "Man with round glasses cutting cardboard diamonds on a glass table, seen from underneath, with one finished in coral",
+    alt: "Man with round glasses studying a white cardboard model behind a finished coral diamond-shaped frame on his worktable",
     name: "Prototyping",
     description:
       "For ideas that should be tested before development starts. You get a navigable prototype to put in front of users, partners or investors.",
@@ -66,7 +66,7 @@ export const services = [
   },
   {
     image: "system",
-    alt: "Man in a black suit leaning into a tunnel of white diamond-shaped frames, one of them coral",
+    alt: "Man in a black suit standing at the end of a tunnel of white diamond-shaped frames, one of them coral",
     name: "Design systems",
     description:
       "For products that grew faster than their rules. Components, patterns and documentation that keep new screens consistent.",

@@ -2,7 +2,7 @@
 
 Os originais ficam em `originals/` (fora do Git). Depois de trocar uma foto, rode `node scripts/prepare-images.mjs <nome>`.
 
-As fotos em uso saíram de duas etapas: primeiro a cena (etapa 1, com o objeto ainda como quadrado de pé), depois uma edição que troca o objeto pelo losango do logo (etapa 2, no fim deste arquivo).
+As fotos em uso saíram de até três etapas: primeiro a cena (etapa 1, com o objeto ainda como quadrado de pé), depois uma edição que troca o objeto pelo losango do logo (etapa 2). Hero, prototype, system, identity e formats foram refeitas na etapa 3.
 
 # Etapa 1: cenas
 
@@ -164,3 +164,49 @@ THE DIAMOND lies flat as a low coffee table between the two people; from straigh
 Formato: same wide 2:1 landscape format as Image 2, highest resolution
 
 The three people carry THE DIAMOND upright, resting on the bottom corner and the two lower diagonal bands: the middle person takes the bottom corner on the shoulders, the front and back persons push up the lower bands with raised arms. One corner points straight up into the empty sky.
+
+# Etapa 3: rostos, mãos e perspectiva
+
+## Instrução comum
+
+Use the built-in image_gen tool exactly once to produce ONE photograph, then copy the generated file into the current directory with the file name given below. Do not edit anything else, do not create other files. Ask for the largest pixel size and highest quality the tool can deliver.
+
+Image 1 = SHAPE REFERENCE for THE DIAMOND: a solid, matte powder-coated coral orange (#FC6F4F) ring turned 45 degrees, one very rounded corner pointing UP, one DOWN, one LEFT, one RIGHT, four thick diagonal bands of equal width, diamond opening with rounded corners. Equal width and height, exactly the proportions of Image 1. Never an upright square. Real thickness, weight and contact shadows. It is the ONLY coloured thing in the picture.
+
+LOOK: ultra-realistic editorial photograph for a design or fashion magazine, real medium-format camera, everything except THE DIAMOND in true neutral black and white. Rich blacks, clean whites, fine natural grain, crisp focus on the people. PEOPLE ARE THE PRIORITY: natural, symmetrical, well-proportioned adult faces with relaxed expressions, eyes level and aligned, sharp irises, real skin texture; correct anatomy, correct limb lengths, five-finger hands with believable grip. One single coherent perspective: every object, person and shadow obeys the same camera and the same light. No text, letters, logos, watermarks, no illustration or 3D-render look.
+
+## hero-wide
+
+Formato: 2:1 ultra-wide landscape
+
+Image 2 = the current photograph. Keep its scene, wardrobe, light, near-black sky, pale concrete ground, THE DIAMOND and its position. PROBLEM TO FIX: the woman's face is crooked and distorted. Re-photograph the woman: early thirties, short dark curly hair, calm confident editorial-model face, perfectly natural and symmetrical, head upright, facing the camera straight on, looking into the lens, both eyes level, soft closed mouth. Camera at knee height instead of ground level, longer 50mm lens, so face and body have natural undistorted proportions and the leading boot is not enlarged. She walks through the opening of THE DIAMOND in a long black wool coat, hands relaxed. Diamond and woman stay inside the RIGHT 45% of the image, fully visible and not cropped, her face large and in crisp focus; the LEFT 55% stays empty near-black sky above a low strip of ground with the long diamond shadow.
+
+## hero-tall
+
+Formato: tall portrait 9:16
+
+Image 2 = the current photograph. Keep its scene, wardrobe, light, near-black sky, pale concrete ground, THE DIAMOND and its position. PROBLEM TO FIX: the woman's face is crooked and distorted. Re-photograph the woman: early thirties, short dark curly hair, calm confident editorial-model face, perfectly natural and symmetrical, head upright, facing the camera straight on, looking into the lens, both eyes level, soft closed mouth. Camera at knee height instead of ground level, longer 50mm lens, so face and body have natural undistorted proportions and the leading boot is not enlarged. She walks through the opening of THE DIAMOND in a long black wool coat, hands relaxed. THE DIAMOND is fully visible in the LOWER 60% of the picture, left and right corners inside the frame; the UPPER 40% stays empty near-black sky.
+
+## system
+
+Formato: portrait 2:3
+
+A gallery-like concrete hall. Eight identical large diamonds, all matte WHITE except the third, which is coral (THE DIAMOND), stand on their bottom corners in a slim floor groove, evenly spaced one behind another and perfectly aligned, seen exactly along their common axis from chest height: a clean one-point-perspective tunnel of concentric diamonds. In the exact centre, BEHIND the last ring and seen complete through all the openings, stands a tall Black man in a black suit and white t-shirt, from head to knees, facing us, hands in pockets, calm look into the lens. No ring overlaps or cuts his head, shoulders or arms; he is one whole undivided person, large enough that his face is clear, against a plain light grey wall. Hard side light, repeating shadows.
+
+## prototype
+
+Formato: portrait 2:3
+
+Low camera resting on a pale worktable in a bright studio, looking slightly up along its surface. In the foreground THE DIAMOND, 25 cm tall, stands on its bottom corner in a small slotted white base, sharp and complete. Behind it, not covered by it, a young East Asian man with round glasses and rolled-up white sleeves leans on the table with both forearms, one whole undivided person, head and torso fully visible, studying a white cardboard model diamond of the same shape that he holds in his two hands. A few more white cardboard diamonds lie on the table. No glass panes, no transparent layers, no reflections, nothing crossing his face or body. Skylight above, soft hard-edged shadows.
+
+## identity
+
+Formato: portrait 2:3
+
+A huge smooth white facade photographed perfectly straight-on with a long lens, camera level and parallel to the wall: no converging lines, no tilt, a flat graphic composition with a lot of empty white wall. THE DIAMOND, 1.6 metres, is mounted flat on the wall in the upper right, undistorted, exactly symmetrical. Beside and slightly below it a woman rope technician, dark braid, black overalls, helmet-free, safety harness, hangs from two vertical ropes coming from the top edge, feet braced on the wall, body in side view, tightening the bolt at the diamond's lower left band with a wrench in one hand, the other hand steadying the band; she turns her natural relaxed face three-quarters to the camera. Hard high sun: she, the ropes and THE DIAMOND all cast parallel diagonal shadows down to the right on the wall.
+
+## formats
+
+Formato: 2:1 ultra-wide landscape
+
+Side view at hip height, 85mm lens, white salt flat under a pale almost white sky. Three adults of similar height in simple black clothes, a tall woman in front, a bearded man in the middle, a young man with curly hair behind, walk in step from left to right carrying THE DIAMOND, 1.7 metres, upright above them: its bottom corner rests on the middle man's shoulder pad, his two hands holding the lower bands, and the front woman and the back man each support a lower band with both raised hands. The group fills about 85% of the picture height, horizontally centred, whole bodies and the whole diamond visible, with empty white space left and right. Faces are large, natural, calm and concentrated, in crisp focus; every hand is clearly formed and really touches the band.
